@@ -2,7 +2,7 @@ import express from 'express';
 import cors from 'cors';
 
 import CONFIG from './src/config/config.js';
-import mysql from './src/shared/services/mysql.service.js';
+import { verifyConnection } from './src/shared/services/mysql.service.js';
 import { logRequest } from './src/middlewares/logger.middleware.js';
 
 const app = express();
@@ -38,7 +38,7 @@ app.post('/', (req, res) => {
 
 // Init server
 const server = app.listen(CONFIG.PORT, async () => {
-  const isConnectionWorking = await mysql.verifyConnection();
+  const isConnectionWorking = await verifyConnection();
   if (!isConnectionWorking) {
     server.close(() => {
       process.exit(1);
