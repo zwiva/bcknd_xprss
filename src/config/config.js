@@ -7,7 +7,7 @@ const CONFIG = {
   MYSQLHOST: process.env.MYSQLHOST ?? '127.0.0.1',
   MYSQLPORT: process.env.MYSQLPORT ?? 3306,
   MYSQLUSER: process.env.MYSQLUSER ?? 'root',
-  MYSQLPASSWORD: process.env.MYSQLPASSWORD ?? '',
+  MYSQLPASSWORD: process.env.MYSQLPASSWORD ?? '1234',
   MYSQL_DATABASE: process.env.MYSQL_DATABASE ?? 'diario',
 
   // JWT

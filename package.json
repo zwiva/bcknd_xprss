@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "start": "node server.js",
-    "start:dev": "node --watch --env-file=environments/local/.env server.js",
-    "start:prod": "node --watch --env-file=environments/prod/.env server.js",
+    "start:dev": "node --watch --env-file=environments/.env.development.local server.js",
+    "start:prod": "node --watch --env-file=environments/.env.production.local server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "",

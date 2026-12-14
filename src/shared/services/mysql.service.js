@@ -14,7 +14,7 @@ const createConnection = async () => {
   return await mysql.createConnection(CONNECTION_OPTIONS);
 }
 
-export const verifyConnection = async () => {
+const verifyConnection = async () => {
   try {
     const conn = await createConnection();
     await conn.connect();
@@ -26,7 +26,7 @@ export const verifyConnection = async () => {
   }
 }
 
-export const query = async (sql, values = []) => {
+const query = async (sql, values = []) => {
   try {
     const conn = await createConnection();
     const [queryResult] = await conn.query(sql, values);
@@ -38,8 +38,14 @@ export const query = async (sql, values = []) => {
   }
 }
 
-export const format = async (sql, values = []) => {
+const format = async (sql, values = []) => {
   const conn = await createConnection();
   await conn.end();
   return conn.format(sql, values);
+}
+
+export default {
+  format,
+  query,
+  verifyConnection
 }
